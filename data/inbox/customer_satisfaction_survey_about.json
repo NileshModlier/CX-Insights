@@ -1,0 +1,29 @@
+{
+  "as_of": "2010-12-01 10:00:00",
+  "data_class": "synthetic",
+  "generator": "generator.generate",
+  "phase": "M1",
+  "project": "CX Insights",
+  "row_count": 4,
+  "score_dimensions": [
+    "delivery",
+    "product_quality",
+    "value_for_money",
+    "support_quality",
+    "website_experience"
+  ],
+  "seed": 42,
+  "source_kind": "synthetic_fixture",
+  "source_path": "data/reference/transactions_fixture.csv",
+  "survey_name": "Customer Satisfaction Survey",
+  "timing": {
+    "duration_seconds_max": 600,
+    "duration_seconds_min": 45,
+    "extra_hours_max": 6,
+    "extra_hours_min": 1,
+    "lag_days_max": 12,
+    "lag_days_min": 2,
+    "record_delay_seconds_max": 90,
+    "record_delay_seconds_min": 5
+  }
+}

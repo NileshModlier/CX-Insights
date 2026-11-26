@@ -1,0 +1,131 @@
+{
+  "survey_name": "Customer Satisfaction Survey",
+  "phase": "M1",
+  "language": "EN",
+  "distribution_channel": "email",
+  "status_value": "0",
+  "finished_value": "1",
+  "progress_value": "100",
+  "data_class": "synthetic",
+  "export": {
+    "encoding": "utf-8-sig",
+    "header_row_count": 3,
+    "first_response_row": 4,
+    "notes": "Row 1 is the Qualtrics field id, row 2 is the field label or question text, and row 3 is the ImportId metadata. All three rows are required to re-import the file. Do not drop them."
+  },
+  "metadata": [
+    {"field": "StartDate", "label": "Start Date", "import_id": "startDate"},
+    {"field": "EndDate", "label": "End Date", "import_id": "endDate"},
+    {"field": "Status", "label": "Response Type", "import_id": "status"},
+    {"field": "IPAddress", "label": "IP Address", "import_id": "ipAddress"},
+    {"field": "Progress", "label": "Progress", "import_id": "progress"},
+    {"field": "Duration (in seconds)", "label": "Duration (in seconds)", "import_id": "duration"},
+    {"field": "Finished", "label": "Finished", "import_id": "finished"},
+    {"field": "RecordedDate", "label": "Recorded Date", "import_id": "recordedDate"},
+    {"field": "ResponseId", "label": "Response ID", "import_id": "_recordId"},
+    {"field": "RecipientLastName", "label": "Recipient Last Name", "import_id": "recipientLastName"},
+    {"field": "RecipientFirstName", "label": "Recipient First Name", "import_id": "recipientFirstName"},
+    {"field": "RecipientEmail", "label": "Recipient Email", "import_id": "recipientEmail"},
+    {"field": "ExternalReference", "label": "External Data Reference", "import_id": "externalDataReference"},
+    {"field": "LocationLatitude", "label": "Location Latitude", "import_id": "locationLatitude"},
+    {"field": "LocationLongitude", "label": "Location Longitude", "import_id": "locationLongitude"},
+    {"field": "DistributionChannel", "label": "Distribution Channel", "import_id": "distributionChannel"},
+    {"field": "UserLanguage", "label": "User Language", "import_id": "userLanguage"}
+  ],
+  "questions": [
+    {
+      "field": "Q1",
+      "qid": "QID1",
+      "name": "NPS",
+      "text": "How likely are you to recommend us to a friend or colleague?",
+      "type": "nps",
+      "minimum": 0,
+      "maximum": 10
+    },
+    {
+      "field": "Q2",
+      "qid": "QID2",
+      "name": "CSAT",
+      "text": "Overall, how satisfied are you with your recent purchase?",
+      "type": "csat",
+      "minimum": 1,
+      "maximum": 5
+    },
+    {
+      "field": "Q3",
+      "qid": "QID3",
+      "name": "Delivery Rating",
+      "text": "How would you rate the delivery of your order?",
+      "type": "rating",
+      "minimum": 1,
+      "maximum": 5
+    },
+    {
+      "field": "Q4",
+      "qid": "QID4",
+      "name": "Product Quality",
+      "text": "How would you rate the quality of the products you received?",
+      "type": "rating",
+      "minimum": 1,
+      "maximum": 5
+    },
+    {
+      "field": "Q5",
+      "qid": "QID5",
+      "name": "Value For Money",
+      "text": "How would you rate the value for money of your purchase?",
+      "type": "rating",
+      "minimum": 1,
+      "maximum": 5
+    },
+    {
+      "field": "Q6",
+      "qid": "QID6",
+      "name": "Support Quality",
+      "text": "How would you rate the quality of customer support?",
+      "type": "rating",
+      "minimum": 1,
+      "maximum": 5
+    },
+    {
+      "field": "Q7",
+      "qid": "QID7",
+      "name": "Website Experience",
+      "text": "How would you rate your experience using our website?",
+      "type": "rating",
+      "minimum": 1,
+      "maximum": 5
+    },
+    {
+      "field": "Q8",
+      "qid": "QID8",
+      "name": "Touchpoint",
+      "text": "Which part of your experience influenced this response the most?",
+      "type": "single_choice",
+      "choices": [
+        "Post-purchase email",
+        "Delivery",
+        "Website",
+        "Customer support",
+        "Product unpacking"
+      ]
+    },
+    {
+      "field": "Q9",
+      "qid": "QID9",
+      "name": "Free Text Comment",
+      "text": "Is there anything else you would like to tell us about your experience?",
+      "type": "text"
+    }
+  ],
+  "embedded": [
+    {"field": "CustomerID", "label": "CustomerID", "import_id": "CustomerID"},
+    {"field": "Invoice", "label": "Invoice", "import_id": "Invoice"},
+    {"field": "OrderDate", "label": "OrderDate", "import_id": "OrderDate"},
+    {"field": "DataClass", "label": "DataClass", "import_id": "DataClass"}
+  ],
+  "scale_notes": {
+    "nps": "Integer recode from 0 (not at all likely) to 10 (extremely likely).",
+    "five_point": "Integer recode from 1 (very poor / very dissatisfied) to 5 (excellent / very satisfied)."
+  }
+}

@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: mart_survey_response
+    description: Survey fact conformed to customer version, touchpoint, theme, and survey date. Not a churn model.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: survey_name
+        data_tests: [not_null]
+      - name: theme_code
+        data_tests: [not_null]
+  - name: mart_sales_daily
+    description: Invoice lines aggregated by calendar day.
+    columns:
+      - name: full_date
+        data_tests: [unique, not_null]
+      - name: line_count
+        data_tests: [not_null]
+      - name: revenue
+        data_tests: [not_null]
+  - name: theme_summary
+    description: Accepted and pending comment counts for each of the seven themes.
+    columns:
+      - name: theme_code
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["delivery", "quality", "value", "support", "website", "returns", "other"]
+      - name: accepted_count
+        data_tests: [not_null]
+      - name: pending_review_count
+        data_tests: [not_null]
+  - name: theme_review_queue
+    description: Responses a person still needs to label because the prompts disagreed, the schema was invalid, or confidence was low.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: review_reason
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["prompt_disagreement", "invalid_schema", "low_confidence"]
+  - name: mart_bi_survey
+    description: >
+      One survey response for the dashboards. Country, touchpoint, month, theme,
+      and customer segment are the shared filters. Segment is Promoter at NPS 9–10,
+      Passive at 7–8, and Detractor at 0–6.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: country
+        data_tests: [not_null]
+      - name: touchpoint
+        data_tests: [not_null]
+      - name: survey_month
+        data_tests: [not_null]
+      - name: theme
+        data_tests: [not_null]
+      - name: customer_segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Promoter", "Passive", "Detractor"]
+      - name: nps
+        data_tests: [not_null]
+      - name: csat
+        data_tests: [not_null]
+  - name: mart_bi_churn
+    description: >
+      One churn score for the Churn Risk dashboard. Touchpoint and theme come from
+      the latest survey at or before the score date. A customer with no survey by
+      then is Unscored, with touchpoint Unknown and theme unknown.
+    columns:
+      - name: customer_id
+        data_tests: [not_null]
+      - name: model_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["recency_rule", "logistic_regression", "gradient_boosting"]
+      - name: country
+        data_tests: [not_null]
+      - name: touchpoint
+        data_tests: [not_null]
+      - name: theme
+        data_tests: [not_null]
+      - name: customer_segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Promoter", "Passive", "Detractor", "Unscored"]
+      - name: churn_probability
+        data_tests: [not_null]

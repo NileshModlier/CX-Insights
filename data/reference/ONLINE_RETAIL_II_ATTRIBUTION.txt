@@ -1,0 +1,35 @@
+Online Retail II
+
+This project does not redistribute the Online Retail II workbook.
+Download it from the UCI Machine Learning Repository and place the file at
+data/inbox/online_retail_II.xlsx. Do not commit that workbook unless you
+are prepared to carry the attribution below with the file.
+
+Source
+  UCI Machine Learning Repository, dataset 502
+  https://archive.ics.uci.edu/dataset/502/online+retail+ii
+
+DOI
+  https://doi.org/10.24432/C5CG6D
+
+Creator
+  Daqing Chen, Public Analytics group, London South Bank University
+  Donated to the UCI Machine Learning Repository on 2019-09-20
+
+Citation
+  Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning
+  Repository. https://doi.org/10.24432/C5CG6D
+
+License
+  Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+
+Attribution
+  "Online Retail II" by Daqing Chen, UCI Machine Learning Repository,
+  licensed under CC BY 4.0.
+
+What this repository changes
+  Nothing in the original workbook. The generator reads a local copy and
+  writes a separate synthetic survey file. data/reference/transactions_fixture.csv
+  is an invented file that uses the same column names. It is not Online
+  Retail II and must not be attributed to Daqing Chen or to UCI.

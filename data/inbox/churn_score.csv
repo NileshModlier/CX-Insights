@@ -1,0 +1,7 @@
+customer_id,score_date,model_name,recency_days,frequency,monetary_value,cancellation_rate,latest_nps,latest_csat,detractor_flag,negative_theme_count,churn_probability
+90001,2010-06-01 23:59:59,gradient_boosting,0,1,133.80,0.000000,,,0,0,0.099249
+90001,2010-06-01 23:59:59,logistic_regression,0,1,133.80,0.000000,,,0,0,0.179685
+90001,2010-06-01 23:59:59,recency_rule,0,1,133.80,0.000000,,,0,0,0.000000
+90002,2010-06-01 23:59:59,gradient_boosting,12,2,15.00,0.333333,6,3,1,1,0.295560
+90002,2010-06-01 23:59:59,logistic_regression,12,2,15.00,0.333333,6,3,1,1,0.136800
+90002,2010-06-01 23:59:59,recency_rule,12,2,15.00,0.333333,6,3,1,1,0.210526

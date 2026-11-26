@@ -1,0 +1,12 @@
+cx_insights:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('CX_DB_HOST', 'localhost') }}"
+      port: "{{ env_var('CX_DB_PORT', '5435') | int }}"
+      user: "{{ env_var('CX_DB_USER', 'cx') }}"
+      password: "{{ env_var('CX_DB_PASSWORD', 'cx') }}"
+      dbname: "{{ env_var('CX_DB_NAME', 'cx_insights') }}"
+      schema: core
+      threads: 4

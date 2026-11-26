@@ -1,0 +1,151 @@
+comment_id,comment_text,theme
+G001,"The courier left the parcel in the rain two days after the promised date.",delivery
+G002,"Tracking has not moved since the label was created.",delivery
+G003,"My order arrived a week later than the delivery window.",delivery
+G004,"The driver marked the parcel as delivered but it was not at the door.",delivery
+G005,"Shipping to my address took far longer than the estimate at checkout.",delivery
+G006,"The box was soaked when it finally showed up.",delivery
+G007,"I had to stay home an extra day because the delivery slot was missed.",delivery
+G008,"The carrier said the parcel was out for delivery and then it vanished.",delivery
+G009,"Two of the parcels in the shipment arrived on different days.",delivery
+G010,"The tracking number on the email does not match the carrier site.",delivery
+G011,"Delivery was early and the parcel was left somewhere dry.",delivery
+G012,"The order reached me the next morning and was packed for the trip.",delivery
+G013,"Shipping updates were accurate and the parcel came when the message said it would.",delivery
+G014,"The courier was careful and the box had no travel damage.",delivery
+G015,"I received the shipment inside the two-day window I was shown.",delivery
+G016,"The parcel sat in a depot with no scan for four days.",delivery
+G017,"Someone else's delivery was left at my flat and mine never came.",delivery
+G018,"The shipping fee was collected but the parcel has no tracking events.",delivery
+G019,"Arrival was on the day printed on the dispatch email.",delivery
+G020,"The outer carton was crushed in transit though the delay was only one day.",delivery
+G021,"I watched the driver skip my building and the status still said delivered.",delivery
+G022,"Collection from the pickup point was simple and the parcel was ready on time.",delivery
+G023,"The mug arrived with a crack along the glaze.",quality
+G024,"The fabric feels thin and the stitching is already loose.",quality
+G025,"The colour of the frame is nothing like the product photo.",quality
+G026,"One plate was chipped and the pattern was misprinted.",quality
+G027,"The wood is rough and unfinished on the edges I can see.",quality
+G028,"The lantern shade is torn and the metal is bent.",quality
+G029,"These candles smell nothing like the description.",quality
+G030,"The tote handles came unstitched the first time I lifted it.",quality
+G031,"The glass is full of bubbles and looks nothing like the picture.",quality
+G032,"The puzzle is missing pieces and the print is smeared.",quality
+G033,"The ceramic is even and the glaze matches what I ordered.",quality
+G034,"The cotton is thick and the seams are straight.",quality
+G035,"Every item matched the description and the finish is tidy.",quality
+G036,"The frame is solid and the corners meet cleanly.",quality
+G037,"The print on the poster is sharp and the colours are true.",quality
+G038,"The bowl is warped and will not sit flat.",quality
+G039,"A hinge on the box was broken when I opened it.",quality
+G040,"The necklace clasp does not close and the chain feels cheap.",quality
+G041,"The paper is heavier than I expected and the print is clean.",quality
+G042,"The set is well finished and none of the pieces are marked.",quality
+G043,"The blanket has a hole in the weave and the dye is patchy.",quality
+G044,"The product is sturdy and looks the way it did on the product page.",quality
+G045,"The price was far too high for how ordinary the goods are.",value
+G046,"I paid full price and the order does not feel worth it.",value
+G047,"This was poor value once I compared it with the cost.",value
+G048,"I would not spend that amount again for what arrived.",value
+G049,"The discount made the basket a fair price.",value
+G050,"The quality matches what I paid and the price felt right.",value
+G051,"I felt overcharged for such a small set.",value
+G052,"The cost was reasonable for a gift of this kind.",value
+G053,"At that price I expected more than I got.",value
+G054,"It was worth every penny and I would pay the same again.",value
+G055,"The extra charge on the invoice made the whole order a bad deal.",value
+G056,"I found the same item cheaper elsewhere after I had paid.",value
+G057,"The bundle price was fair for the number of pieces.",value
+G058,"Nothing about the price felt like a bargain or a rip-off.",value
+G059,"I am happy with what I spent.",value
+G060,"The sale price was the only reason the order made sense.",value
+G061,"Charging that much for this finish is hard to justify.",value
+G062,"I paid more than the goods are worth.",value
+G063,"For the money this was a sensible purchase.",value
+G064,"The items are nice but they are priced well above similar gifts.",value
+G065,"I got a lot for the amount on the invoice.",value
+G066,"The amount I paid was exactly average: neither cheap nor extravagant.",value
+G067,"The agent took five days to answer and then closed my case.",support
+G068,"Support kept asking me to repeat the order number.",support
+G069,"Nobody on the help line could tell me what would happen next.",support
+G070,"The chat agent was rude and ended the conversation.",support
+G071,"I wrote three times and only the last email got a reply.",support
+G072,"Customer support replaced the item the same afternoon.",support
+G073,"The person I spoke to was clear and followed up as promised.",support
+G074,"Support walked me through the problem without making me wait.",support
+G075,"The advisor apologised and fixed the account while I was on the phone.",support
+G076,"I was transferred four times and then the call dropped.",support
+G077,"The reply I received did not address the question I asked.",support
+G078,"Live chat solved the address change in a few minutes.",support
+G079,"The support email was polite and told me the exact next step.",support
+G080,"I could not reach a person at all over the weekend.",support
+G081,"The agent blamed me for a mistake the team had made.",support
+G082,"Phone support found my record and explained the options calmly.",support
+G083,"The help centre agent sent the wrong form twice.",support
+G084,"A supervisor called me back and sorted the complaint properly.",support
+G085,"Support was neither quick nor especially helpful.",support
+G086,"I got a useful answer from the team within an hour.",support
+G087,"The person in chat refused to look up the order.",support
+G088,"Checkout refused my payment and then emptied the basket.",website
+G089,"Search on the site returns products I did not type.",website
+G090,"The product page would not load on my phone.",website
+G091,"I could not log in and the reset link went nowhere.",website
+G092,"The website crashed after I entered my address.",website
+G093,"Filters on the site hide the item I just saw.",website
+G094,"Adding a second item to the basket deleted the first.",website
+G095,"The order confirmation page showed a different total than the basket.",website
+G096,"I completed checkout in a couple of minutes and the pages were clear.",website
+G097,"The site search found the right lantern straight away.",website
+G098,"Browsing the catalogue was simple and the photos opened quickly.",website
+G099,"Saving my details on the website worked the first time.",website
+G100,"The menu is confusing and I could not find gift wrap.",website
+G101,"Pages timed out every time I tried to view an order.",website
+G102,"The app asked me to sign in again at every step.",website
+G103,"Checkout is straightforward and I could see the basket the whole time.",website
+G104,"The website said the item was in stock and then blocked the purchase.",website
+G105,"Zooming the product photo on the site never finished loading.",website
+G106,"I placed the order online without a single error message.",website
+G107,"The site layout hides the size guide and I ordered without it.",website
+G108,"Creating an account took me in a circle back to the homepage.",website
+G109,"I asked for a refund a week ago and the money is still missing.",returns
+G110,"The returns form will not accept my order number.",returns
+G111,"I want to send the chipped mug back and I have no returns label.",returns
+G112,"The exchange I requested was never collected.",returns
+G113,"My refund was issued the day after I posted the parcel back.",returns
+G114,"Returning the order was simple and the credit appeared quickly.",returns
+G115,"I was told I could not return sale goods even though the page says I can.",returns
+G116,"The returns desk signed for the parcel and then the refund stalled.",returns
+G117,"Please send a returns label so I can post this set back.",returns
+G118,"I sent the item back and received the replacement within three days.",returns
+G119,"The refund amount was short by the price of one plate.",returns
+G120,"Nobody has acknowledged the return I dropped at the post office.",returns
+G121,"The exchange arrived and the original charge was reversed.",returns
+G122,"I am still waiting on a prepaid label for this return.",returns
+G123,"The returns team refused the parcel because the window had closed.",returns
+G124,"Sending the order back was easy and the refund matched the receipt.",returns
+G125,"My return has been marked received but the refund has not started.",returns
+G126,"I need to exchange the frame for a larger one and that option is missing.",returns
+G127,"The credit note for the return never arrived by email.",returns
+G128,"They collected the return on the day they promised.",returns
+G129,"A partial refund was agreed and then it did not show on my statement.",returns
+G130,"I would happily recommend this shop to a friend.",other
+G131,"Nothing in particular stood out about this order.",other
+G132,"Thank you. The whole experience was pleasant.",other
+G133,"I am not sure I will order again but I have no specific complaint.",other
+G134,"This was a birthday gift and the person loved the thought.",other
+G135,"I have shopped here before and this time felt the same.",other
+G136,"No strong opinion. It was an ordinary purchase.",other
+G137,"I might come back next season.",other
+G138,"Please pass on my thanks to the people who packed the gift note.",other
+G139,"I cannot point to one part of the experience that decided my score.",other
+G140,"The unboxing was cheerful and that is all I wanted to say.",other
+G141,"I bought this on a whim and I am glad I did.",other
+G142,"Nothing went wrong and nothing was remarkable.",other
+G143,"I remain a customer without a particular reason to single out.",other
+G144,"The experience matched what I have had here in the past.",other
+G145,"I filled in the survey because I had nothing dramatic to report.",other
+G146,"All I can say is that the purchase felt normal.",other
+G147,"I would neither praise nor criticise a single part of the order.",other
+G148,"Thanks for the little card in the box.",other
+G149,"I am neutral about the shop after this order.",other
+G150,"This response is just to say the order happened and I am fine with that.",other

@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: stg_transaction_line
+    description: Invoice lines with a stable country, a cancellation flag, and line revenue.
+    columns:
+      - name: line_hash
+        data_tests: [unique, not_null]
+      - name: line_revenue
+        description: quantity multiplied by unit price, stored at numeric(18, 6).
+        data_tests: [not_null]
+  - name: stg_survey_response
+    description: Survey responses with empty customer and invoice values turned into nulls.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: nps
+        data_tests: [not_null]
+  - name: stg_survey_manifest
+    description: One seeded theme and sentiment per response. This is the M1 generation record. Classified themes arrive on stg_comment_classification.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: theme
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["delivery", "product_quality", "value_for_money", "support", "website", "loyalty"]
+      - name: sentiment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["negative", "neutral", "positive"]
+  - name: stg_customer
+    description: One current row per customer. Country is taken from the latest invoice. dbt snapshot versions this row.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: country
+        data_tests: [not_null]
+      - name: country_observed_at
+        description: Timestamp of the invoice that supplied the current country.
+        data_tests: [not_null]
+      - name: first_invoice_at
+        data_tests: [not_null]
+  - name: stg_comment_classification
+    description: One model or reviewer decision per response. Pending rows stay out of the accepted theme counts.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: theme_code
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["delivery", "quality", "value", "support", "website", "returns", "other"]
+              config:
+                where: "theme_code is not null"
+      - name: review_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["accepted", "pending_review"]
+      - name: confidence
+        data_tests: [not_null]
+  - name: stg_churn_score
+    description: One churn score per customer, score date, and model. Feature values are already cut off at the score date.
+    columns:
+      - name: customer_id
+        data_tests: [not_null]
+      - name: score_date
+        data_tests: [not_null]
+      - name: model_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["recency_rule", "logistic_regression", "gradient_boosting"]
+      - name: churn_probability
+        data_tests: [not_null]

@@ -1,0 +1,49 @@
+name: cx_insights
+version: "1.0.0"
+config-version: 2
+profile: cx_insights
+require-dbt-version: [">=1.8.0", "<2.0.0"]
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+models:
+  cx_insights:
+    +persist_docs:
+      relation: true
+      columns: true
+    raw:
+      +schema: raw
+      +materialized: view
+    staging:
+      +schema: staging
+      +materialized: view
+    core:
+      +schema: core
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+    dq:
+      +schema: dq
+      +materialized: view
+
+seeds:
+  cx_insights:
+    +schema: core
+    dq_rule:
+      +schema: dq
+      +column_types:
+        rule_id: text
+        rule_name: text
+        severity: text
+        category: text
+
+snapshots:
+  cx_insights:
+    +target_schema: snapshots

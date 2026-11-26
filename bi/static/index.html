@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CX Insights</title>
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6775;
+      --paper: #f3f0e8;
+      --card: #fffdf8;
+      --line: #ddd6c8;
+      --teal: #0f5f5c;
+      --teal-soft: #d7ebe8;
+      --detractor: #8d3a32;
+      --passive: #8a6a2f;
+      --promoter: #2a6848;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Georgia, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      padding: 28px 32px 12px;
+    }
+    h1 { margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -0.03em; }
+    header p { margin: 6px 0 0; color: var(--muted); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 8px 32px 20px;
+    }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    select {
+      min-width: 160px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      padding: 0 32px 16px;
+      flex-wrap: wrap;
+    }
+    nav button {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    nav button[aria-selected="true"] {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    main { padding: 0 32px 40px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+    .kpi { font-size: 40px; margin: 8px 0 0; letter-spacing: -0.04em; }
+    .kpi-label { color: var(--muted); font-size: 13px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    .bar-row { display: grid; grid-template-columns: 140px 1fr 48px; gap: 8px; align-items: center; margin: 8px 0; }
+    .track { height: 12px; background: #efeae0; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; background: var(--teal); border-radius: 999px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .hidden { display: none; }
+    .note { color: var(--muted); font-size: 13px; }
+    .error { background: #f8e8e6; border: 1px solid #e2b2ac; padding: 12px 14px; border-radius: 10px; }
+    @media (max-width: 900px) {
+      .span-3, .span-4, .span-6, .span-8 { grid-column: span 12; }
+      header, .filters, nav, main { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CX Insights</h1>
+      <p>Same marts as the Tableau workbook. Filters apply to every dashboard.</p>
+    </div>
+  </header>
+  <form class="filters" id="filters">
+    <label>Country <select name="country"></select></label>
+    <label>Touchpoint <select name="touchpoint"></select></label>
+    <label>Time <select name="month"></select></label>
+    <label>Theme <select name="theme"></select></label>
+    <label>Customer Segment <select name="segment"></select></label>
+    <label id="model-filter">Model <select name="model"></select></label>
+  </form>
+  <nav>
+    <button type="button" data-dashboard="nps" aria-selected="true">NPS Overview</button>
+    <button type="button" data-dashboard="csat">CSAT Analysis</button>
+    <button type="button" data-dashboard="drivers">Drivers</button>
+    <button type="button" data-dashboard="themes">Themes</button>
+    <button type="button" data-dashboard="churn">Churn Risk</button>
+  </nav>
+  <main>
+    <p id="status" class="error hidden"></p>
+    <section id="nps" class="grid"></section>
+    <section id="csat" class="grid hidden"></section>
+    <section id="drivers" class="grid hidden"></section>
+    <section id="themes" class="grid hidden"></section>
+    <section id="churn" class="grid hidden"></section>
+  </main>
+  <script>
+    const dashboards = ["nps", "csat", "drivers", "themes", "churn"];
+    const form = document.getElementById("filters");
+    const status = document.getElementById("status");
+    let active = "nps";
+
+    document.querySelectorAll("nav button").forEach((button) => {
+      button.addEventListener("click", () => {
+        active = button.dataset.dashboard;
+        document.querySelectorAll("nav button").forEach((item) => {
+          item.setAttribute("aria-selected", item === button ? "true" : "false");
+        });
+        dashboards.forEach((name) => {
+          document.getElementById(name).classList.toggle("hidden", name !== active);
+        });
+        document.getElementById("model-filter").classList.toggle("hidden", active !== "churn");
+      });
+    });
+    document.getElementById("model-filter").classList.add("hidden");
+
+    function query() {
+      const data = new FormData(form);
+      const params = new URLSearchParams();
+      for (const [key, value] of data.entries()) {
+        if (value) params.set(key, value);
+      }
+      return params.toString();
+    }
+
+    function fillSelect(select, values) {
+      const current = select.value;
+      select.innerHTML = '<option value="">All</option>' + values.map((value) => {
+        return `<option>${escapeHtml(value)}</option>`;
+      }).join("");
+      if ([...select.options].some((option) => option.value === current)) select.value = current;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"]/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+      }[char]));
+    }
+
+    function formatNumber(value, digits = 1) {
+      if (value === null || value === undefined) return "—";
+      return Number(value).toLocaleString(undefined, { maximumFractionDigits: digits, minimumFractionDigits: digits });
+    }
+
+    function bars(items, total) {
+      const max = Math.max(1, ...items.map((item) => item.count || item.responses || item.value || 0));
+      return items.map((item) => {
+        const amount = item.count ?? item.responses ?? item.value ?? 0;
+        const width = Math.round((amount / max) * 100);
+        const extra = item.nps === undefined ? "" : ` · NPS ${formatNumber(item.nps, 0)}`;
+        return `<div class="bar-row"><span>${escapeHtml(item.label)}</span><div class="track"><div class="fill" style="width:${width}%"></div></div><strong>${amount}${extra ? "" : ""}</strong></div>`;
+      }).join("") || '<p class="note">No rows for these filters.</p>';
+    }
+
+    function card(className, title, body) {
+      return `<article class="card ${className}"><h2>${title}</h2>${body}</article>`;
+    }
+
+    function kpi(label, value) {
+      return `<article class="card span-3"><div class="kpi-label">${label}</div><p class="kpi">${value}</p></article>`;
+    }
+
+    function renderSurvey(summary) {
+      if (summary.responses === 0) {
+        const empty = card("span-12", "No responses", '<p class="note">No rows for these filters.</p>');
+        ["nps", "csat", "drivers", "themes"].forEach((name) => {
+          document.getElementById(name).innerHTML = empty;
+        });
+        return;
+      }
+      const npsValue = summary.nps === null ? "—" : formatNumber(summary.nps, 0);
+      document.getElementById("nps").innerHTML = [
+        kpi("Responses", summary.responses),
+        kpi("NPS", npsValue),
+        kpi("CSAT", formatNumber(summary.csat, 2)),
+        kpi("Themes in view", summary.themes.length),
+        card("span-6", "Customer segment", bars(summary.segments)),
+        card("span-6", "NPS by month", bars(summary.months.map((item) => ({ label: `${item.label} (${formatNumber(item.nps, 0)})`, count: item.responses })))),
+      ].join("");
+      document.getElementById("csat").innerHTML = [
+        kpi("Mean CSAT", formatNumber(summary.csat, 2)),
+        kpi("Responses", summary.responses),
+        card("span-6", "Responses by touchpoint", bars(summary.touchpoints)),
+        card("span-6", "CSAT scale", '<p class="note">CSAT is the 1–5 score on each response. The mean uses only the responses that pass the filters.</p>'),
+      ].join("");
+      const driverItems = Object.entries(summary.drivers).map(([label, value]) => ({
+        label, count: value === null ? 0 : Number(value).toFixed(2)
+      }));
+      document.getElementById("drivers").innerHTML = card("span-12", "Mean driver rating", bars(driverItems.map((item) => ({ label: item.label, count: Number(item.count) }))));
+      document.getElementById("themes").innerHTML = [
+        card("span-6", "Classified theme", bars(summary.themes)),
+        card("span-6", "Review status", bars(summary.review)),
+      ].join("");
+    }
+
+    function renderChurn(payload) {
+      const rows = payload.rows.slice().sort((a, b) => b.churn_probability - a.churn_probability);
+      const body = rows.map((row) => `
+        <tr>
+          <td>${escapeHtml(row.customer_id)}</td>
+          <td>${escapeHtml(row.country)}</td>
+          <td>${escapeHtml(row.customer_segment)}</td>
+          <td>${escapeHtml(row.theme)}</td>
+          <td>${formatNumber(row.churn_probability * 100, 1)}%</td>
+          <td>${row.recency_days}</td>
+          <td>${row.negative_theme_count}</td>
+        </tr>`).join("");
+      document.getElementById("churn").innerHTML = [
+        kpi("Scores", payload.summary.scores),
+        kpi("Mean probability", payload.summary.mean_probability === null ? "—" : formatNumber(payload.summary.mean_probability * 100, 1) + "%"),
+        card("span-12", payload.model.replaceAll("_", " "), `
+          <table>
+            <thead><tr><th>Customer</th><th>Country</th><th>Segment</th><th>Theme</th><th>Probability</th><th>Recency</th><th>Negative themes</th></tr></thead>
+            <tbody>${body || '<tr><td colspan="7">No scores for these filters.</td></tr>'}</tbody>
+          </table>`),
+      ].join("");
+    }
+
+    async function loadFilters() {
+      const response = await fetch("/api/filters");
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Filters are unavailable");
+      fillSelect(form.country, payload.country);
+      fillSelect(form.touchpoint, payload.touchpoint);
+      fillSelect(form.month, payload.month);
+      fillSelect(form.theme, payload.theme);
+      fillSelect(form.segment, payload.segment);
+      const model = form.model;
+      const current = model.value || "logistic_regression";
+      model.innerHTML = payload.model.map((value) => `<option>${escapeHtml(value)}</option>`).join("");
+      if ([...model.options].some((option) => option.value === current)) model.value = current;
+    }
+
+    async function refresh() {
+      status.classList.add("hidden");
+      const qs = query();
+      try {
+        const [surveyResponse, churnResponse] = await Promise.all([
+          fetch("/api/survey?" + qs),
+          fetch("/api/churn?" + qs),
+        ]);
+        const survey = await surveyResponse.json();
+        const churn = await churnResponse.json();
+        if (!surveyResponse.ok) throw new Error(survey.error || "Survey mart is unavailable");
+        if (!churnResponse.ok) throw new Error(churn.error || "Churn mart is unavailable");
+        renderSurvey(survey.summary);
+        renderChurn(churn);
+      } catch (error) {
+        status.textContent = error.message;
+        status.classList.remove("hidden");
+      }
+    }
+
+    form.addEventListener("change", refresh);
+    loadFilters().then(refresh).catch((error) => {
+      status.textContent = error.message;
+      status.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+select
+    response_id::text as response_id,
+    load_id,
+    customer_id::text as customer_id,
+    invoice::text as invoice,
+    order_date::timestamp as order_date,
+    start_date::timestamp as start_date,
+    end_date::timestamp as end_date,
+    recorded_date::timestamp as recorded_date,
+    nps::integer as nps,
+    csat::integer as csat,
+    delivery_rating::integer as delivery_rating,
+    product_quality::integer as product_quality,
+    value_for_money::integer as value_for_money,
+    support_quality::integer as support_quality,
+    website_experience::integer as website_experience,
+    touchpoint::text as touchpoint,
+    comment_text::text as comment_text,
+    distribution_channel::text as distribution_channel,
+    user_language::text as user_language,
+    duration_seconds::integer as duration_seconds,
+    data_class::text as data_class
+from {{ source('landing', 'survey_response') }}

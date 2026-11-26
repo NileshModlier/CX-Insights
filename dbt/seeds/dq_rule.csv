@@ -1,0 +1,9 @@
+rule_id,rule_name,severity,category
+future_date,Future dates,ERROR,custom
+duplicate_response,Duplicate responses,ERROR,custom
+invalid_nps,Invalid NPS,ERROR,custom
+invalid_csat,Invalid CSAT,ERROR,custom
+negative_quantity,Negative quantities,ERROR,custom
+classified_return,Classified return quantities,WARN,custom
+broken_foreign_key,Broken foreign keys,ERROR,custom
+row_count_mismatch,Row count reconciliation,ERROR,reconciliation

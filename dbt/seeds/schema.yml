@@ -1,0 +1,43 @@
+version: 2
+
+seeds:
+  - name: touchpoint
+    description: Touchpoint answers from the Customer Satisfaction Survey contract.
+    columns:
+      - name: touchpoint_key
+        data_tests: [unique, not_null]
+      - name: touchpoint_name
+        data_tests: [unique, not_null]
+  - name: theme
+    description: Theme codes produced by the M1 generator. There is no classifier in this project.
+    columns:
+      - name: theme_key
+        data_tests: [unique, not_null]
+      - name: theme_code
+        data_tests: [unique, not_null]
+  - name: survey
+    description: Survey instrument row for the Customer Satisfaction Survey.
+    columns:
+      - name: survey_key
+        data_tests: [unique, not_null]
+      - name: survey_name
+        data_tests: [unique, not_null]
+  - name: dq_rule
+    description: Data-quality rule catalog. Severity is the alert level for a failing row.
+    columns:
+      - name: rule_id
+        data_tests: [unique, not_null]
+      - name: rule_name
+        data_tests: [not_null]
+      - name: severity
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["WARN", "ERROR"]
+      - name: category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["custom", "reconciliation"]

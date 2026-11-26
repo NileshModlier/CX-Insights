@@ -1,0 +1,6 @@
+data/reference/transactions_fixture.csv is an invented fixture.
+
+It uses the Online Retail II column layout so the loader and the survey
+generator can be tested without the UCI workbook. The invoices, customer
+ids, stock codes, and descriptions are fictional. This file is not the
+UCI Online Retail II dataset and must not be cited as Chen (2012).

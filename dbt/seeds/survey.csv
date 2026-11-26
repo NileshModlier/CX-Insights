@@ -1,0 +1,2 @@
+survey_key,survey_name,data_class,nps_minimum,nps_maximum,rating_minimum,rating_maximum
+1,Customer Satisfaction Survey,synthetic,0,10,1,5

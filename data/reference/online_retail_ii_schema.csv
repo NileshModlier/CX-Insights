@@ -1,0 +1,9 @@
+column_name,uci_name,type,required,notes
+invoice,Invoice,string,yes,"Invoice identifier. A leading C marks a cancellation. Keep as text so identifiers such as C489449 are not parsed as numbers."
+stock_code,StockCode,string,yes,Product code. Keep as text; codes may contain letters.
+description,Description,string,no,Product description. Missing on some UCI rows.
+quantity,Quantity,integer,yes,"Units on the line. Negative quantities are returns or cancellations. Zero-quantity lines carry no sales and no credit."
+invoice_date,InvoiceDate,datetime,yes,"Timestamp of the invoice line. The UCI workbook stores civil timestamps from 2009-12-01 07:45:00 through 2011-12-09 12:50:00, with no timezone."
+price,Price,decimal,yes,Unit price. The source can contain zero and, on a small number of rows, negative prices.
+customer_id,Customer ID,string,no,"Customer identifier. Blank on guest checkout lines. Stored as text; the Excel file often types this column as a number."
+country,Country,string,yes,Delivery country as recorded by the retailer.

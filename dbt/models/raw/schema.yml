@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: raw_transaction_line
+    description: Typed pass-through of landing invoice lines. No business rules are applied here.
+    columns:
+      - name: line_hash
+        description: Duplicate key assigned by the loader.
+        data_tests: [unique, not_null]
+      - name: load_id
+        data_tests: [not_null]
+      - name: invoice
+        data_tests: [not_null]
+      - name: invoice_date
+        data_tests: [not_null]
+  - name: raw_survey_response
+    description: Typed pass-through of one Qualtrics response. The three export header rows are not data.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: start_date
+        data_tests: [not_null]
+      - name: recorded_date
+        data_tests: [not_null]
+  - name: raw_survey_manifest
+    description: Typed pass-through of the generator manifest. theme is the M1 seed.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: theme
+        data_tests: [not_null]
+      - name: sentiment
+        data_tests: [not_null]
+  - name: raw_load_log
+    description: Typed pass-through of checksum and watermark history.
+    columns:
+      - name: load_id
+        data_tests: [unique, not_null]
+      - name: file_checksum
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["loaded", "skipped_duplicate"]
+  - name: raw_comment_classification
+    description: Typed pass-through of one comment classification. Review columns are kept even when the theme is still pending.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: review_status
+        data_tests: [not_null]
+      - name: confidence
+        data_tests: [not_null]
+  - name: raw_churn_score
+    description: Typed pass-through of one churn score. The probability is the model output for that score date.
+    columns:
+      - name: customer_id
+        data_tests: [not_null]
+      - name: score_date
+        data_tests: [not_null]
+      - name: model_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["recency_rule", "logistic_regression", "gradient_boosting"]
+      - name: churn_probability
+        data_tests: [not_null]

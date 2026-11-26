@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: landing
+    description: Tables written by the Python loader. dbt does not truncate them.
+    schema: landing
+    tables:
+      - name: transaction_line
+        description: One accepted invoice line. line_hash is the duplicate key.
+      - name: survey_response
+        description: One Qualtrics response. response_id is the duplicate key.
+      - name: survey_manifest
+        description: Generation record for each response, including the seeded theme. The seed is not the classified theme.
+      - name: comment_classification
+        description: One classification per response, including review status when a person still has to confirm the theme.
+      - name: churn_score
+        description: One churn probability per customer, score date, and model. Features were computed at the score date.
+  - name: ops
+    description: Loader control tables.
+    schema: ops
+    tables:
+      - name: load_log
+        description: One row per load attempt, with the file checksum, status, and watermark.

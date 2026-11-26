@@ -1,0 +1,17 @@
+version: 2
+
+snapshots:
+  - name: customers_snapshot
+    description: >
+      dbt check snapshot of stg_customer. A new version is stored only when
+      country changes. country_observed_at and first_invoice_at are kept so
+      dim_customer can turn snapshot time into invoice time.
+    columns:
+      - name: customer_id
+        description: Natural key.
+      - name: country
+        description: The checked attribute.
+      - name: country_observed_at
+        description: Invoice timestamp that supplied this country.
+      - name: first_invoice_at
+        description: Earliest invoice timestamp known for the customer when this version was captured.

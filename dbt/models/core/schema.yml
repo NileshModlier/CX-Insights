@@ -1,0 +1,272 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: >
+      Customer dimension, Type 2. dbt snapshot closes a row when country changes
+      between loads. The first version is effective from the customer's first
+      invoice. Later versions are effective from the invoice that showed the new
+      country. Guest checkouts are not in this dimension.
+    columns:
+      - name: customer_key
+        description: Snapshot surrogate (dbt_scd_id). One key per version.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [not_null]
+      - name: country
+        data_tests: [not_null]
+      - name: version_number
+        data_tests: [not_null]
+      - name: effective_from
+        data_tests: [not_null]
+      - name: effective_to
+        data_tests: [not_null]
+      - name: is_current
+        data_tests: [not_null]
+  - name: dim_product
+    description: One row per stock code. The name is the description on the latest invoice line (Type 1).
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+      - name: stock_code
+        data_tests: [unique, not_null]
+      - name: product_name
+        data_tests: [not_null]
+  - name: dim_touchpoint
+    description: Allowed answers to the Touchpoint question, plus an Unknown member.
+    columns:
+      - name: touchpoint_key
+        data_tests: [unique, not_null]
+      - name: touchpoint_name
+        data_tests: [unique, not_null]
+  - name: dim_survey
+    description: The Customer Satisfaction Survey instrument. One row.
+    columns:
+      - name: survey_key
+        data_tests: [unique, not_null]
+      - name: survey_name
+        data_tests: [unique, not_null]
+  - name: dim_theme
+    description: The seven comment themes used by classification. The M1 seed codes stay on the manifest and on seed_theme_code.
+    columns:
+      - name: theme_key
+        data_tests: [unique, not_null]
+      - name: theme_code
+        data_tests: [unique, not_null]
+  - name: dim_date
+    description: Calendar from 2009-01-01 through 2012-12-31, extended if a source date falls outside that window.
+    columns:
+      - name: date_key
+        description: YYYYMMDD integer.
+        data_tests: [unique, not_null]
+      - name: full_date
+        data_tests: [unique, not_null]
+  - name: fact_sales_line
+    description: >
+      One row per accepted invoice line. Incremental on load_id, so a repeated
+      file adds nothing. customer_key is the customer version in effect at the
+      invoice timestamp, and is null for guest lines.
+    columns:
+      - name: line_hash
+        data_tests: [unique, not_null]
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+              config:
+                where: "customer_key is not null"
+      - name: quantity
+        data_tests: [not_null]
+      - name: is_cancellation
+        data_tests: [not_null]
+      - name: line_revenue
+        data_tests: [not_null]
+  - name: fact_survey_response
+    description: >
+      One row per survey response. The date key is the survey start date.
+      Scores are the Qualtrics recode values. Incremental on load_id.
+    columns:
+      - name: response_id
+        data_tests: [unique, not_null]
+      - name: survey_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_survey')
+                field: survey_key
+      - name: touchpoint_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_touchpoint')
+                field: touchpoint_key
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+              config:
+                where: "customer_key is not null"
+      - name: nps
+        description: Net Promoter Score recode, 0 through 10.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      - name: csat
+        description: Customer satisfaction recode, 1 through 5.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+      - name: touchpoint
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Post-purchase email
+                  - Delivery
+                  - Website
+                  - Customer support
+                  - Product unpacking
+      - name: distribution_channel
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["email"]
+      - name: data_class
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["synthetic"]
+  - name: fact_comment_theme
+    description: >
+      One classified theme per response. theme_key is the published label.
+      seed_theme_code is the M1 generator seed and is kept for lineage.
+      A pending review row is a suggestion, not an accepted label.
+    columns:
+      - name: response_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_survey_response')
+                field: response_id
+      - name: theme_key
+        data_tests:
+          - not_null:
+              config:
+                where: "review_status = 'accepted'"
+          - relationships:
+              arguments:
+                to: ref('dim_theme')
+                field: theme_key
+              config:
+                where: "theme_key is not null"
+      - name: seed_theme_code
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["delivery", "product_quality", "value_for_money", "support", "website", "loyalty"]
+      - name: confidence
+        data_tests: [not_null]
+      - name: review_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["accepted", "pending_review"]
+      - name: review_reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["prompt_disagreement", "invalid_schema", "low_confidence"]
+              config:
+                where: "review_reason is not null"
+      - name: sentiment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["negative", "neutral", "positive"]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+  - name: fact_churn_score
+    description: >
+      One churn probability per customer, score date, and model.
+      Features use purchases and surveys at or before the score date.
+      The label window after that date is not stored here.
+    columns:
+      - name: customer_id
+        data_tests: [not_null]
+      - name: score_date
+        data_tests: [not_null]
+      - name: model_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["recency_rule", "logistic_regression", "gradient_boosting"]
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: churn_probability
+        data_tests: [not_null]
+      - name: recency_days
+        data_tests: [not_null]
+      - name: frequency
+        data_tests: [not_null]
+      - name: monetary_value
+        data_tests: [not_null]
+      - name: cancellation_rate
+        data_tests: [not_null]
+      - name: detractor_flag
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: negative_theme_count
+        data_tests: [not_null]
